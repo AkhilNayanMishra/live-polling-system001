@@ -1,12 +1,9 @@
-// client/src/redux/store.js
-import { createStore } from 'redux';
-import rootReducer from './reducers'; // This correctly imports the index.js file from the reducers folder.
+import { configureStore } from '@reduxjs/toolkit';
+import rootReducer from './reducers';
 
-
-const enhancer = window.__REDUX_DEVTOOLS_EXTENSION__ ? window.__REDUX_DEVTOOLS_EXTENSION__() : undefined;
-const store = createStore(
-    rootReducer,
-    enhancer
-);
+const store = configureStore({
+  reducer: rootReducer,
+  // Redux Thunk and DevTools are automatically enabled
+});
 
 export default store;
